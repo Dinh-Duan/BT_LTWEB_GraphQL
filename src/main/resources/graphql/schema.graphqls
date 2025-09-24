@@ -1,0 +1,39 @@
+type Product {
+    id: ID!
+    title: String
+    quantity: Int
+    description: String
+    price: Float
+    user: User
+    categories: [Category]
+}
+
+type User {
+    id: ID!
+    fullname: String
+    email: String
+}
+
+type Category {
+    id: ID!
+    name: String
+    images: String
+}
+
+type Query {
+    allProductsSortedByPrice: [Product]
+    productsByCategory(categoryId: ID!): [Product]
+}
+
+input ProductInput {
+    title: String
+    quantity: Int
+    description: String
+    price: Float
+    userId: ID
+    categoryIds: [ID]
+}
+
+type Mutation {
+    createProduct(input: ProductInput): Product
+}
